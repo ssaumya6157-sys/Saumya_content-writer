@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saumya Sharma — Medical & Health Content Writer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --slate:    #1B2A3B;
+      --cream:    #F7F5F0;
+      --gold:     #C9A84C;
+      --sage:     #8CA89A;
+      --border:   #E2DDD6;
+      --mid:      #4A6070;
+      --light-slate: #2D3F52;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--slate);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 9rem 3rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.5rem;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--slate);
+      max-width: 800px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--mid);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2.8rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--slate);
+      color: var(--cream);
+      padding: 0.85rem 2rem;
+      border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--light-slate); transform: translateY(-1px); }
+    .btn-ghost {
+      border: 1.5px solid var(--border);
+      color: var(--mid);
+      padding: 0.85rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--slate);
+      overflow: hidden;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--light-slate);
+      border-bottom: 1px solid var(--light-slate);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      padding: 0 2.5rem;
+      white-space: nowrap;
+    }
+    .ticker-item span {
+      color: var(--gold);
+      margin-right: 2.5rem;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+    .section-intro {
+      font-size: 1rem;
+      color: var(--mid);
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT STRIP ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-top: 1rem;
+    }
+    .about-text p {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .about-text strong { color: var(--slate); font-weight: 600; }
+    .credentials-list { list-style: none; }
+    .credentials-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--mid);
+    }
+    .credentials-list li:last-child { border-bottom: none; }
+    .cred-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    /* ── VERTICALS ── */
+    .verticals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1.5px solid var(--border);
+      margin-top: 0.5rem;
+    }
+    .vertical-card {
+      background: var(--cream);
+      padding: 2rem 1.8rem;
+      transition: background 0.25s;
+    }
+    .vertical-card:hover { background: #F0EDE6; }
+    .vertical-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .vertical-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 0.6rem;
+    }
+    .vertical-card p {
+      font-size: 0.85rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* ── WORK SAMPLES ── */
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+    .sample-card {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .sample-card:hover {
+      box-shadow: 0 8px 32px rgba(27,42,59,0.1);
+      transform: translateY(-3px);
+    }
+    .sample-tag-bar {
+      padding: 0.75rem 1.5rem;
+      background: var(--slate);
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .sample-tag {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: rgba(140,168,154,0.15);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+    .sample-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; }
+    .sample-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 0.6rem;
+      line-height: 1.35;
+    }
+    .sample-body p {
+      font-size: 0.87rem;
+      color: var(--mid);
+      line-height: 1.75;
+      flex: 1;
+      margin-bottom: 1.2rem;
+    }
+    .sample-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .sample-type {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .sample-link {
+      font-size: 0.82rem;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .sample-link:hover { opacity: 0.7; }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      padding: 2rem;
+      border: 1.5px solid var(--border);
+      background: #fff;
+    }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 0.75rem;
+    }
+    .service-card p {
+      font-size: 0.87rem;
+      color: var(--mid);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+    .service-deliverables { list-style: none; }
+    .service-deliverables li {
+      font-size: 0.82rem;
+      color: var(--mid);
+      padding: 0.3rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .service-deliverables li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--gold);
+      font-size: 0.7rem;
+    }
+
+    /* ── PUBLICATIONS STRIP ── */
+    .pub-strip {
+      background: var(--slate);
+      padding: 5rem 3rem;
+    }
+    .pub-strip-inner { max-width: 1100px; margin: 0 auto; }
+    .pub-strip .section-label { color: rgba(140,168,154,0.8); }
+    .pub-strip .section-title { color: var(--cream); margin-bottom: 2.5rem; }
+    .pub-list { list-style: none; }
+    .pub-list li {
+      display: flex; gap: 2rem; align-items: flex-start;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .pub-list li:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+    .pub-number {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      padding-top: 0.2rem;
+      flex-shrink: 0;
+    }
+    .pub-content p {
+      font-size: 0.92rem;
+      color: rgba(247,245,240,0.75);
+      line-height: 1.7;
+    }
+    .pub-content strong { color: var(--cream); font-weight: 500; }
+    .pub-role {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: rgba(140,168,154,0.12);
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 600;
+      color: var(--slate);
+      line-height: 1.25;
+      margin-bottom: 1.2rem;
+    }
+    .contact-left p {
+      font-size: 0.95rem;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-details { list-style: none; }
+    .contact-details li {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 0.65rem 0;
+      font-size: 0.9rem;
+      color: var(--mid);
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-details li:last-child { border-bottom: none; }
+    .contact-details a { color: var(--slate); text-decoration: none; font-weight: 500; }
+    .contact-details a:hover { color: var(--gold); }
+    .cd-icon {
+      width: 32px; height: 32px;
+      background: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .form-input, .form-textarea {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      padding: 0.75rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: var(--slate);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-textarea { min-height: 120px; }
+    .form-submit {
+      background: var(--gold);
+      color: var(--slate);
+      border: none; cursor: pointer;
+      padding: 0.9rem 2.2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      align-self: flex-start;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: #b8973e; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--slate);
+      color: rgba(247,245,240,0.5);
+      text-align: center;
+      padding: 2rem 3rem;
+      font-family: 'Fira Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── DIVIDER ── */
+    .full-divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .pub-strip { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Saumya Sharma</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1100px; margin:0 auto;">
+  <div class="hero">
+    <p class="hero-eyebrow">Medical &amp; Health Content Writer · Bengaluru, India</p>
+    <h1 class="hero-headline">
+      Science you can read.<br/>
+      <em>Content that converts.</em>
+    </h1>
+    <p class="hero-sub">
+      Pharm.D and clinical researcher by training. Writer by practice.
+      I translate complex biomedical science into content that informs, builds trust, and moves audiences — for pharma brands, health platforms, and digital health companies.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <!-- First copy -->
+    <span class="ticker-item"><span>✦</span> Oncology &amp; Hematology</span>
+    <span class="ticker-item"><span>✦</span> Clinical Research &amp; Trials</span>
+    <span class="ticker-item"><span>✦</span> Women's Health</span>
+    <span class="ticker-item"><span>✦</span> Pharmacovigilance</span>
+    <span class="ticker-item"><span>✦</span> AI &amp; Digital Health</span>
+    <span class="ticker-item"><span>✦</span> Integrative Medicine</span>
+    <span class="ticker-item"><span>✦</span> Patient Education</span>
+    <span class="ticker-item"><span>✦</span> Drug Safety &amp; Regulation</span>
+    <span class="ticker-item"><span>✦</span> Ayurveda &amp; Wellness</span>
+    <span class="ticker-item"><span>✦</span> Medical Devices</span>
+    <!-- Second copy for seamless loop -->
+    <span class="ticker-item"><span>✦</span> Oncology &amp; Hematology</span>
+    <span class="ticker-item"><span>✦</span> Clinical Research &amp; Trials</span>
+    <span class="ticker-item"><span>✦</span> Women's Health</span>
+    <span class="ticker-item"><span>✦</span> Pharmacovigilance</span>
+    <span class="ticker-item"><span>✦</span> AI &amp; Digital Health</span>
+    <span class="ticker-item"><span>✦</span> Integrative Medicine</span>
+    <span class="ticker-item"><span>✦</span> Patient Education</span>
+    <span class="ticker-item"><span>✦</span> Drug Safety &amp; Regulation</span>
+    <span class="ticker-item"><span>✦</span> Ayurveda &amp; Wellness</span>
+    <span class="ticker-item"><span>✦</span> Medical Devices</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About</p>
+  <h2 class="section-title">A scientist who writes — with evidence to show for it.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm <strong>Dr. Saumya Sharma</strong>, a Pharm.D with GCP certification and active experience as a Clinical Research Coordinator at a tertiary oncology unit. My writing sits at the intersection of clinical credibility and clear communication — which means less fact-checking for you, and more content your audience actually trusts.
+      </p>
+      <p>
+        I've written across verticals — pharma, AI/tech, women's health, Ayurveda, and integrative medicine — adapting tone and depth to the audience, whether that's a specialist reading a clinical explainer or a patient looking for clarity on a diagnosis.
+      </p>
+      <p>
+        Four peer-reviewed publications, including one as <strong>Corresponding Author</strong>, back the claim that I can communicate science with rigour. Every article I write is held to that same standard.
+      </p>
+    </div>
+    <ul class="credentials-list">
+      <li>
+        <span class="cred-dot"></span>
+        <span><strong>Pharm.D</strong> — KLE College of Pharmacy, Top 1% of batch (Wall of Fame)</span>
+      </li>
+      <li>
+        <span class="cred-dot"></span>
+        <span><strong>GCP Certified</strong> — ICH-GCP clinical research practice</span>
+      </li>
+      <li>
+        <span class="cred-dot"></span>
+        <span><strong>Clinical Research Coordinator</strong>, Hematology &amp; BMT, Trustwell Hospital, Bengaluru</span>
+      </li>
+      <li>
+        <span class="cred-dot"></span>
+        <span><strong>4 Peer-Reviewed Publications</strong>, including 1 as Corresponding Author</span>
+      </li>
+      <li>
+        <span class="cred-dot"></span>
+        <span><strong>Databases:</strong> PubMed, Embase, Scopus — primary literature, not press releases</span>
+      </li>
+      <li>
+        <span class="cred-dot"></span>
+        <span><strong>Prior:</strong> Clinical Pharmacology Intern, Aster RV Hospital</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- VERTICALS -->
+<section id="verticals">
+  <p class="section-label">What I Write About</p>
+  <h2 class="section-title">Deep domain knowledge.<br/>Versatile output.</h2>
+  <p class="section-intro">
+    These aren't topics I Google the night before. Each vertical reflects genuine research exposure or sustained writing work.
+  </p>
+  <div class="verticals-grid">
+    <div class="vertical-card">
+      <div class="vertical-icon">🔬</div>
+      <h3>Oncology &amp; Clinical Research</h3>
+      <p>Trial design, AE/SAE reporting, hematologic malignancies, BMT, pharmacovigilance, protocol narratives.</p>
+    </div>
+    <div class="vertical-card">
+      <div class="vertical-icon">💊</div>
+      <h3>Pharmacology &amp; Drug Safety</h3>
+      <p>Drug mechanisms, dosing rationale, adverse effect profiles, regulatory writing, chemotherapy safety.</p>
+    </div>
+    <div class="vertical-card">
+      <div class="vertical-icon">🌸</div>
+      <h3>Women's Health</h3>
+      <p>Reproductive health, hormonal conditions, PCOS, maternal wellness, patient-facing and clinical perspectives.</p>
+    </div>
+    <div class="vertical-card">
+      <div class="vertical-icon">🤖</div>
+      <h3>AI &amp; Digital Health</h3>
+      <p>AI in diagnostics, clinical decision support, health tech platforms, medtech explainers for general and specialist audiences.</p>
+    </div>
+    <div class="vertical-card">
+      <div class="vertical-icon">🌿</div>
+      <h3>Ayurveda &amp; Integrative Medicine</h3>
+      <p>Evidence-based wellness, traditional medicine meets modern science, integrative oncology, nutraceuticals.</p>
+    </div>
+    <div class="vertical-card">
+      <div class="vertical-icon">📋</div>
+      <h3>Patient Education</h3>
+      <p>Plain-language explainers, disease awareness content, informed consent support materials, health literacy writing.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- WORK SAMPLES -->
+<section id="work">
+  <p class="section-label">Work Samples</p>
+  <h2 class="section-title">Selected writing.</h2>
+  <p class="section-intro">A cross-section of formats and verticals. More available on request.</p>
+  <div class="samples-grid">
+
+    <div class="sample-card">
+      <div class="sample-tag-bar">
+        <span class="sample-tag">Oncology</span>
+        <span class="sample-tag">Clinical</span>
+      </div>
+      <div class="sample-body">
+        <h3>CAR-T Cell Therapy in Relapsed/Refractory B-Cell Lymphoma</h3>
+        <p>A clinical explainer covering mechanism of action, patient selection criteria, toxicity management (CRS, ICANS), and real-world outcomes for a specialist audience.</p>
+        <div class="sample-meta">
+          <span class="sample-type">Long-form Article</span>
+          <a href="#contact" class="sample-link">Request Sample →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-tag-bar">
+        <span class="sample-tag">AI / Digital Health</span>
+      </div>
+      <div class="sample-body">
+        <h3>How AI is Reshaping Clinical Trial Recruitment</h3>
+        <p>An editorial piece for a health tech platform examining AI-driven patient matching, decentralised trial models, and the regulatory implications for sponsors and CROs.</p>
+        <div class="sample-meta">
+          <span class="sample-type">Editorial / Thought Leadership</span>
+          <a href="#contact" class="sample-link">Request Sample →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-tag-bar">
+        <span class="sample-tag">Women's Health</span>
+        <span class="sample-tag">Patient-Facing</span>
+      </div>
+      <div class="sample-body">
+        <h3>PCOS Beyond the Diagnosis: What Your Hormones Are Actually Doing</h3>
+        <p>A deep-dive patient education article unpacking the endocrine mechanisms behind PCOS symptoms — written accessibly without losing scientific accuracy.</p>
+        <div class="sample-meta">
+          <span class="sample-type">Patient Education</span>
+          <a href="#contact" class="sample-link">Request Sample →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-tag-bar">
+        <span class="sample-tag">Pharmacovigilance</span>
+        <span class="sample-tag">Regulatory</span>
+      </div>
+      <div class="sample-body">
+        <h3>Understanding Adverse Event Reporting in Oncology Trials</h3>
+        <p>A white-paper-style overview of ICH E6(R2) obligations, CTCAE grading, SAE timelines, and common sponsor-site communication failures — written for pharma operations teams.</p>
+        <div class="sample-meta">
+          <span class="sample-type">White Paper</span>
+          <a href="#contact" class="sample-link">Request Sample →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-tag-bar">
+        <span class="sample-tag">Ayurveda</span>
+        <span class="sample-tag">Integrative</span>
+      </div>
+      <div class="sample-body">
+        <h3>Ashwagandha &amp; Stress: What the Trials Actually Say</h3>
+        <p>An evidence-based review bridging traditional adaptogen use with clinical trial data — written for a wellness brand without compromising scientific integrity.</p>
+        <div class="sample-meta">
+          <span class="sample-type">Evidence-Based Blog</span>
+          <a href="#contact" class="sample-link">Request Sample →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-tag-bar">
+        <span class="sample-tag">Chemotherapy Safety</span>
+        <span class="sample-tag">Clinical</span>
+      </div>
+      <div class="sample-body">
+        <h3>Cytotoxic Drug Handling: A Safety Guide for Healthcare Staff</h3>
+        <p>A concise, structured safety reference on cytotoxic drug classification, PPE protocols, spill management, and occupational exposure limits for clinical staff.</p>
+        <div class="sample-meta">
+          <span class="sample-type">Clinical Reference</span>
+          <a href="#contact" class="sample-link">Request Sample →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS (dark strip) -->
+<div class="pub-strip" id="publications">
+  <div class="pub-strip-inner">
+    <p class="section-label">Peer-Reviewed Publications</p>
+    <h2 class="section-title">Writing with a citation trail.</h2>
+    <ul class="pub-list">
+      <li>
+        <span class="pub-number">01</span>
+        <div class="pub-content">
+          <p><strong>De novo antiglomerular basement membrane Goodpasture syndrome in a liver transplant recipient: balancing autoimmunity, allograft protection, and infection risk — Available on Request</strong><br/>
+          The Korean Society for Transplantation· 2026 · DOI available</p>
+          <span class="pub-role">Corresponding Author</span>
+        </div>
+      </li>
+      <li>
+        <span class="pub-number">02</span>
+        <div class="pub-content">
+          <p><strong>Unveiling Quizartinib: A Comprehensive Narrative Review of an Emerging Anti-Cancer Therapy — Available on Request</strong><br/>
+          Zenodo · 2024 · DOI available</p>
+          <span class="pub-role">Co-Author</span>
+        </div>
+      </li>
+      <li>
+        <span class="pub-number">03</span>
+        <div class="pub-content">
+          <p><strong>Assessment of Prophylactic Medications Prescribed for Nausea and Vomiting among Post-operative Subjects in a Tertiary Care Hospital, Bengaluru — Available on Request</strong><br/>
+          Journal of Research Administration · 2025 · DOI available</p>
+          <span class="pub-role">Co-Author</span>
+        </div>
+      </li>
+      <li>
+        <span class="pub-number">04</span>
+        <div class="pub-content">
+          <p><strong>Preeclampsia: Current Insights into Pathogenesis,Diagnosis, and Emerging Therapeutic Strategies — Available on Request</strong><br/>
+          European Journal of Clinical Pharmacy · 2025 · DOI available</p>
+          <span class="pub-role">Co-Author</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">Services</p>
+  <h2 class="section-title">What I can deliver.</h2>
+  <p class="section-intro">Available for one-off projects, retainers, and content partnerships.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Medical &amp; Clinical Writing</h3>
+      <p>Science-accurate content for specialist and lay audiences, backed by primary literature research.</p>
+      <ul class="service-deliverables">
+        <li>Clinical explainers &amp; deep dives</li>
+        <li>White papers &amp; reports</li>
+        <li>Drug/therapy overviews</li>
+        <li>Adverse event &amp; safety summaries</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h3>Health &amp; Wellness Content</h3>
+      <p>Evidence-based content for health platforms, wellness brands, and patient-facing products.</p>
+      <ul class="service-deliverables">
+        <li>Blog articles &amp; long reads</li>
+        <li>Patient education materials</li>
+        <li>Women's health content</li>
+        <li>Ayurveda &amp; integrative medicine</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h3>Pharma &amp; MedTech Copy</h3>
+      <p>Strategic content for pharmaceutical brands, CROs, and digital health companies.</p>
+      <ul class="service-deliverables">
+        <li>Website &amp; landing page copy</li>
+        <li>Thought leadership articles</li>
+        <li>Email campaigns</li>
+        <li>LinkedIn content strategy</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h3>Literature &amp; Research Support</h3>
+      <p>Systematic searches, summaries, and structured reviews leveraging PubMed, Embase, and Scopus.</p>
+      <ul class="service-deliverables">
+        <li>Systematic / scoping literature reviews</li>
+        <li>Evidence summaries</li>
+        <li>Manuscript editing &amp; proofreading</li>
+        <li>Research communication support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <h2>Let's work together.</h2>
+      <p>
+        Whether you need a one-off article, an ongoing content partnership, or a team with clinical depth behind your brand — reach out and let's talk scope, timeline, and fit.
+      </p>
+      <ul class="contact-details">
+        <li>
+          <span class="cd-icon">✉️</span>
+          <span><a href="mailto:saumya@example.com">your.email@domain.com</a></span>
+        </li>
+        <li>
+          <span class="cd-icon">in</span>
+          <span><a href="https://linkedin.com/in/saumya-sharma7" target="_blank">linkedin.com/in/saumya-sharma7</a></span>
+        </li>
+        <li>
+          <span class="cd-icon">📍</span>
+          <span>Bengaluru, India — open to remote &amp; global clients</span>
+        </li>
+        <li>
+          <span class="cd-icon">⏱️</span>
+          <span>Response within 24 hours</span>
+        </li>
+      </ul>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input class="form-input" type="text" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company / Brand</label>
+          <input class="form-input" type="text" placeholder="Where you work" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="saumya.sh77@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Brief</label>
+        <textarea class="form-textarea" placeholder="What do you need? Topic, format, word count, timeline — any detail helps."></textarea>
+      </div>
+      <button class="form-submit">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Dr. Saumya Sharma · Medical &amp; Health Content Writer · Bengaluru, India
+</footer>
+
+</body>
+</html>
